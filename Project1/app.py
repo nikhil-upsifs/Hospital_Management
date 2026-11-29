@@ -112,6 +112,11 @@ elif page == "Show Patient":
 
 elif page == "Doctors":
     dc.doctors()
+    col1,col2=st.columns(2)
+    with col1:
+        dc.show_doctors()
+    with col2:
+        dc.delete_doctor()
 
     
 

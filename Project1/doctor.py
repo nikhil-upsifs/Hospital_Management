@@ -41,3 +41,119 @@ def doctors():
                     st.error(f"Error: {err}")
             else:
                 st.warning("Please fill all the required fields.")
+
+
+
+def show_doctors():
+    st.subheader("ALL REGISTERED Doctors")
+    try:
+        cnx = connection()
+        df = pd.read_sql("SELECT * FROM doctor", cnx)
+        st.dataframe(df, use_container_width=True)
+        cnx.close()
+    except Exception as e:
+        st.error(f"Error: {e}")
+
+
+def delete_doctor():
+    st.title("Delete Doctor records")
+    st.write("Enter the name of doctor to delete")
+    
+    doctor_name = st.text_input(
+        "Doctor Name",
+        placeholder="Enter Doctor name"
+    )
+    if st.button("🔍 Search Doctor"):
+        if doctor_name.strip():
+            try:
+                cnx = connection()
+                cursor = cnx.cursor(dictionary=True)
+
+                query = """
+                SELECT * FROM doctor
+                WHERE doctor_name LIKE %s
+                """
+
+                cursor.execute(
+                    query,
+                    (f"%{doctor_name.strip()}%",) #parameterised query to prevent sql injection
+                )
+
+                doctor = cursor.fetchall()
+
+                cursor.close()
+                cnx.close()
+
+                if doctor:
+                    st.session_state["delete_results"] = doctor # way of rembring data betwenn app rerun
+                    st.success(f"{len(doctor)} matching record(s) found!")
+
+                else:
+                    st.session_state["delete_results"] = []
+                    st.warning("No doctor found!")
+
+            except mysql.connector.Error as err:
+                st.error(f"Database Error: {err}")
+
+        else:
+            st.warning("Please enter a doctor name.")
+
+    # Display matching doctor
+    doctor = st.session_state.get("delete_results", [])
+
+    if doctor:
+
+        st.subheader("Matching Doctor Records")
+        for doctor in doctor:
+            with st.container(border=True):
+                st.write(
+                    f"**Doctor Name:** {doctor['doctor_name']}"
+                )
+                st.write(
+                    f"**Phone:** {doctor['phone']}"
+                )
+                st.write(
+                    f"**Address** {doctor['Address']}"
+                )
+                st.write(
+                    f"**Specialization:** {doctor['specialisation']}"
+                )
+                doctor_id = doctor["docter_id"]
+                confirm = st.checkbox(
+                    f"Confirm deletion of {doctor['doctor_name']} "
+                    f"(ID: {doctor_id})",
+                    key=f"confirm_{doctor_id}"
+                )
+
+                if st.button(
+                    "🗑️ Delete Record",
+                    key=f"delete_{doctor_id}",
+                    type="primary"
+                ):
+                    if confirm:
+
+                        try:
+                            cnx = connection()
+                            cursor = cnx.cursor()
+
+                            query = """
+                            DELETE FROM doctor
+                            WHERE docter_id = %s
+                            """
+                            cursor.execute(query, (doctor_id,))
+                            cnx.commit()
+
+                            cursor.close()
+                            cnx.close()
+
+                            st.success("Doctor deleted successfully!")
+
+                            st.session_state["delete_results"] = []
+                            st.rerun()
+
+                        except mysql.connector.Error as err:
+                            st.error(f"Database Error: {err}")
+                    else:
+                        st.warning("Please confirm deletion first.")
+
+

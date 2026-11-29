@@ -82,7 +82,7 @@ def delete_patient():
 
                 cursor.execute(
                     query,
-                    (f"%{patient_name.strip()}%",)
+                    (f"%{patient_name.strip()}%",) #parameterised query to prevent sql injection
                 )
 
                 patients = cursor.fetchall()
@@ -91,7 +91,7 @@ def delete_patient():
                 cnx.close()
 
                 if patients:
-                    st.session_state["delete_results"] = patients
+                    st.session_state["delete_results"] = patients # way of rembring data betwenn app rerun
                     st.success(f"{len(patients)} matching record(s) found!")
 
                 else:
