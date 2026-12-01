@@ -13,9 +13,9 @@ def appointments():
         cnx=connection()
         cursor=cnx.cursor()
 
-        query="""SELECT doctor_name , specialisation FROM doctor"""
+        query="""SELECT doctor_name,specialisation FROM doctor"""
         cursor.execute(query)
-        doctor_options = [row[0] for row in cursor.fetchall()]
+        doctor_options = [row[0] + " - " + row[1] for row in cursor.fetchall()]
 
         patient_name=st.text_input("Patient Name")
         doctor_name=st.selectbox("Doctor Name",doctor_options)
