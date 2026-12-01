@@ -45,23 +45,25 @@ if page == "Home":
     st.title(" Hospital Dashboard")
     col1,col2=st.columns(2)
     with col1:
-        st.subheader("1. Patients Management")
-        st.write("Add, view, and manage patient records.")
-        st.button("1. Patients Management",use_container_width=True,on_click=navigate,args=("Patients",))
-        
-        st.subheader("1. Doctors Management")
-        st.write("Add, view, and manage doctor records.")
-        st.button("2. Doctors Management",use_container_width=True,on_click=navigate,args=("Doctors",))
+        with st.container(border=True, height=200):
+         st.subheader("1. Patients Management")
+         st.write("Add, view, and manage patient records.")
+         st.button("1. Patients Management",use_container_width=True,on_click=navigate,args=("Patients",))
+        with st.container(border=True, height=200):
+         st.subheader("1. Doctors Management")
+         st.write("Add, view, and manage doctor records.")
+         st.button("2. Doctors Management",use_container_width=True,on_click=navigate,args=("Doctors",))
 
     with col2:
-        st.subheader("3. Appointments Management")
-        st.write("Schedule, view, and manage appointments.")
-        st.button("3. Appointments Management",use_container_width=True,on_click=navigate,args=("Appointments",))
+        with st.container(border=True, height=200):
+         st.subheader("3. Appointments Management")
+         st.write("Schedule, view, and manage appointments.")
+         st.button("3. Appointments Management",use_container_width=True,on_click=navigate,args=("Appointments",))
 
-        
-        st.subheader("4. Billing Management")
-        st.write("Generate and view patient bills.")
-        st.button("4. Billing Management",use_container_width=True,on_click=navigate,args=("Billing",))
+        with st.container(border=True, height=200):
+         st.subheader("4. Billing Management")
+         st.write("Generate and view patient bills.")
+         st.button("4. Billing Management",use_container_width=True,on_click=navigate,args=("Billing",))
 
 
 elif page == "Patients":
