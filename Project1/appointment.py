@@ -72,6 +72,9 @@ def appointments():
 
 
     st.subheader("View Appointments")
+
+
+   
     try:
          cnx=connection()
          cursor=cnx.cursor()
@@ -80,7 +83,7 @@ def appointments():
          appointments = cursor.fetchall()
 
          if appointments:
-           df = pd.DataFrame(appointments, columns=["Appointment ID", "Patient Name", "Doctor Name", "Appointment Date", "Appointment Time"])
+           df = pd.DataFrame(appointments, columns=["appointment_id", "appointment_date", "doctor_name","patient_name" , "appointment_time"])
            st.dataframe(df)
          else:
            st.info("No appointments found.")
