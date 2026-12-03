@@ -37,7 +37,7 @@ if "expenses" not in st.session_state:
 st.sidebar.title("💰 Expense Tracker")
 st.sidebar.caption("Developed by Nikhil")
 
-page = st.sidebar.radio(
+page = st.sidebar.radio( # radio button to select the page one at a time
     "Menu",
     ["Dashboard", "Add Expense", "View Expenses"]
 )
@@ -52,7 +52,7 @@ if page == "Dashboard":
     monthly=sum(
         float(e["amount"])
         for e in expenses
-        if e["date"][:7] == today.strftime("%Y-%m")
+        if e["date"][:7] == today.strftime("%Y-%m") # checking for  same month and year to get the monthly expenses
     )
 
     col1, col2 = st.columns(2)

@@ -6,5 +6,29 @@
         "category": "Travel",
         "date": "2026-11-26",
         "note": ""
+    },
+    {
+        "id": "c8f3fbd9-7c6e-43da-9f95-9998d2df1ee8",
+        "title": "groceries",
+        "amount": 3000.0,
+        "category": "Food",
+        "date": "2026-12-02",
+        "note": ""
+    },
+    {
+        "id": "1a9f8ea1-4fcc-4e3f-ba7f-9610426a2c9c",
+        "title": "groceries",
+        "amount": 3000.0,
+        "category": "Food",
+        "date": "2026-12-02",
+        "note": "mm"
+    },
+    {
+        "id": "bae8c7ab-60bd-47a4-ab44-36cff50fba67",
+        "title": "groceries",
+        "amount": 3000.0,
+        "category": "Food",
+        "date": "2026-12-02",
+        "note": "mm"
     }
 ]
